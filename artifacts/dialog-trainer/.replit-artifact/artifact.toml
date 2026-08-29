@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Тренировка диалога"
+description = "Одностраничный интерактивный тренажёр для практики бережного диалога родителя с ребёнком в сложной ситуации."
+version = "1.0.0"
+id = "artifacts/dialog-trainer"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21288
+
+[services.development]
+run = "pnpm --filter @workspace/dialog-trainer run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dialog-trainer", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/dialog-trainer/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21288"
+BASE_PATH = "/"
